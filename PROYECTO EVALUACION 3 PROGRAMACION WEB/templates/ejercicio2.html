@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 — Nombre con más caracteres</title>
+  <style>
+    body { max-width: 600px; margin: 60px auto; font-family: Arial, sans-serif; }
+    h1 { font-family: "Trebuchet MS", Arial, sans-serif; font-size: 28px; text-align: center; color: #222; letter-spacing: 1px; }
+    form { margin-top: 20px; line-height: 2; }
+    input { padding: 4px; width: 220px; }
+    button { background: #ccc; border: 1px solid #555; padding: 5px 15px; cursor: pointer; }
+    hr { margin: 25px 0; }
+    a { color: purple; }
+  </style>
+</head>
+<body>
+  <h1>Ejercicio 2 — Nombre con más caracteres</h1>
+
+  <form method="POST" action="/ejercicio2">
+    <label>Nombre 1:</label>
+    <input type="text" name="nombre1" required><br>
+    <label>Nombre 2:</label>
+    <input type="text" name="nombre2" required><br>
+    <label>Nombre 3:</label>
+    <input type="text" name="nombre3" required><br><br>
+    <button type="submit">Enviar</button>
+  </form>
+
+  {% if nombre_mas_largo is not none %}
+    <hr>
+    <p><strong>El nombre con mayor cantidad de caracteres es:</strong> {{ nombre_mas_largo }}</p>
+    <p><strong>El nombre tiene:</strong> {{ longitud }} caracteres.</p>
+  {% endif %}
+
+  <p><a href="/">Volver al menú</a></p>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 1</title>
+  <style>
+    body {
+      max-width: 600px;
+      margin: 60px auto;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      font-size: 28px;
+      text-align: center;
+      color: #222;
+      letter-spacing: 1px;
+    }
+    form {
+      margin-top: 20px;
+    }
+    button {
+      margin-top: 10px;
+      background-color: #bde9f7;
+      border: 1px solid #aaa;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    hr {
+      margin: 25px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Ejercicio 1 — Promedio de notas y asistencia</h1>
+
+  <form method="POST" action="/ejercicio1">
+    <label>Nota 1 (10 a 70):
+      <input type="number" name="nota1" min="10" max="70" required>
+    </label><br><br>
+
+    <label>Nota 2 (10 a 70):
+      <input type="number" name="nota2" min="10" max="70" required>
+    </label><br><br>
+
+    <label>Nota 3 (10 a 70):
+      <input type="number" name="nota3" min="10" max="70" required>
+    </label><br><br>
+
+    <label>Asistencia (%) 0–100:
+      <input type="number" name="asistencia" min="0" max="100" required>
+    </label><br><br>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  {% if promedio %}
+  <hr>
+  <p><strong>Promedio:</strong> {{ promedio }}</p>
+  <p><strong>Resultado:</strong>
+    {% if estado == 'Aprobado' %}
+      <span style="color:green;">Aprobado</span>
+    {% else %}
+      <span style="color:crimson;">Reprobado</span>
+    {% endif %}
+  </p>
+  <p><strong>Asistencia:</strong> {{ asistencia }}%</p>
+  {% endif %}
+
+  <p><a href="/">Volver al menú</a></p>
+</body>
+</html>
